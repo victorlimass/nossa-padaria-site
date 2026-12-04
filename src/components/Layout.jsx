@@ -181,6 +181,12 @@ export function ScrollManager() {
       else if (tries++ < 20) setTimeout(go, 50)
     }
     setTimeout(go, 80)
+    // as artes e imagens mudam a altura da página ao carregar: confere a posição de novo
+    const fix = setTimeout(() => {
+      const el = document.getElementById(id)
+      if (el && Math.abs(el.getBoundingClientRect().top) > 140) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }, 900)
+    return () => clearTimeout(fix)
   }, [pathname, search, key])
   return null
 }
