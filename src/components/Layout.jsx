@@ -224,7 +224,10 @@ export function SectionNav({ sections }) {
     return () => io.disconnect()
   }, [sections])
   useEffect(() => {
-    document.querySelector(`.sec-nav [data-id="${active}"]`)?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' })
+    // centraliza o botão ativo rolando só a barra, sem interromper a rolagem da página
+    const btn = document.querySelector(`.sec-nav [data-id="${active}"]`)
+    const bar = btn?.parentElement
+    if (bar) bar.scrollTo({ left: btn.offsetLeft - bar.clientWidth / 2 + btn.clientWidth / 2, behavior: 'smooth' })
   }, [active])
   return (
     <nav className="sec-nav" aria-label="Seções desta página">
